@@ -1,0 +1,447 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0e27, #1a1f3a);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #ffffff;
+}
+
+.container {
+    background: #151926;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    max-width: 500px;
+    width: 100%;
+    border: 2px solid #1e2440;
+}
+
+.password-generator h1 {
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.password-generator h1 i {
+    color: #1a237e;
+    margin-right: 10px;
+}
+
+.subtitle {
+    color: #8a8fa3;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.password-display {
+    background: #0a0e27;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 2px solid #1e2440;
+}
+
+.password-field {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    background: #1a1f3a;
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #2a2f4a;
+}
+
+.password-field input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.password-field input::placeholder {
+    color: #5a5f7a;
+}
+
+.password-field button {
+    background: #1a237e;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.password-field button:hover {
+    background: #283593;
+    transform: scale(1.05);
+}
+
+.strength-indicator {
+    margin-top: 10px;
+}
+
+.strength-bar {
+    height: 6px;
+    background: #1a1f3a;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.strength-fill {
+    height: 100%;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+    width: 0%;
+}
+
+.strength-fill.weak {
+    width: 25%;
+    background: #f44336;
+}
+
+.strength-fill.medium {
+    width: 50%;
+    background: #ff9800;
+}
+
+.strength-fill.strong {
+    width: 100%;
+    background: #4caf50;
+}
+
+.strength-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.strength-icon {
+    font-size: 16px;
+}
+
+.strength-icon.weak {
+    color: #f44336;
+}
+
+.strength-icon.medium {
+    color: #ff9800;
+}
+
+.strength-icon.strong {
+    color: #4caf50;
+}
+
+.options-container {
+    background: #0a0e27;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 2px solid #1e2440;
+}
+
+.option-group {
+    margin-bottom: 20px;
+}
+
+.option-group:last-child {
+    margin-bottom: 0;
+}
+
+.option-group label:first-child {
+    display: block;
+    color: #8a8fa3;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.length-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.length-control input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 6px;
+    background: #1a1f3a;
+    border-radius: 3px;
+    outline: none;
+}
+
+.length-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #1a237e;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.length-control input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: #283593;
+}
+
+#lengthValue {
+    background: #1a237e;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    min-width: 35px;
+    text-align: center;
+}
+
+.checkboxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8a8fa3;
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    background: #1a1f3a;
+    border: 2px solid #2a2f4a;
+    border-radius: 4px;
+    display: inline-block;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background: #1a237e;
+    border-color: #1a237e;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.generate-button {
+    width: 100%;
+    padding: 15px;
+    background: #1a237e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.generate-button:hover {
+    background: #283593;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(26, 35, 126, 0.3);
+}
+
+.generate-button:active {
+    transform: translateY(0);
+}
+
+.recommendation-container {
+    margin-top: 25px;
+}
+
+.recommendation-box {
+    background: #0a0e27;
+    border-radius: 12px;
+    padding: 20px;
+    border: 2px solid #1e2440;
+}
+
+.recommendation-box h3 {
+    color: #1a237e;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#recommendationContent {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rec-icon {
+    font-size: 30px;
+    min-width: 40px;
+    text-align: center;
+}
+
+.rec-icon.weak {
+    color: #f44336;
+}
+
+.rec-icon.medium {
+    color: #ff9800;
+}
+
+.rec-icon.strong {
+    color: #4caf50;
+}
+
+#recommendationText {
+    color: #8a8fa3;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.password-history {
+    margin-top: 25px;
+}
+
+.password-history h3 {
+    color: #8a8fa3;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#historyList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-item {
+    background: #0a0e27;
+    border: 1px solid #1e2440;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.history-item:hover {
+    background: #1a1f3a;
+}
+
+.history-password {
+    font-family: 'Courier New', monospace;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.history-strength {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.history-strength.weak {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+}
+
+.history-strength.medium {
+    background: rgba(255, 152, 0, 0.2);
+    color: #ff9800;
+}
+
+.history-strength.strong {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+}
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4caf50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    display: none;
+    animation: slideIn 0.3s ease;
+}
+
+.notification.show {
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .checkboxes {
+        grid-template-columns: 1fr;
+    }
+    
+    .recommendation-box {
+        padding: 15px;
+    }
+}
